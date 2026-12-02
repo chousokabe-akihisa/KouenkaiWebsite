@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>工学部後援会のご案内－愛媛大学工学部</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.65;
+        }
+
+        /* ヘッダー */
+        header {
+            color: #1b365d;
+            background: #ffffff;
+            padding: 16px 30px;
+        }
+
+        header .title {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        header .title-sub {
+            font-size: 16px;
+            font-weight: normal;
+            color: #4b5563;
+            margin-left: 8px;
+        }
+
+        /* ナビゲーション */
+        nav {
+            background: #1b365d;
+            border-bottom: 3px solid #c89b3c;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffffff;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        nav a:hover {
+            background: #274a7e;
+            color: #f9e6b3;
+        }
+
+        /* ヒーロー */
+        .hero {
+            background: linear-gradient(135deg, rgba(20, 40, 72, 0.76), rgba(35, 58, 92, 0.68)),
+                url('https://picsum.photos/1200/400');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 64px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 0.04em;
+        }
+
+        .hero p {
+            margin-top: 12px;
+            color: #eef2f7;
+        }
+
+        /* メイン */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 32px 20px;
+        }
+
+        .container a {
+            color: #1b365d;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .container a:hover {
+            color: #9e7318;
+        }
+
+        /* セクション */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            border-left: 5px solid #c89b3c;
+            border-bottom: 1px solid #e4e7ec;
+            padding: 2px 0 8px 12px;
+            color: #1b365d;
+            font-size: 22px;
+        }
+
+        /* カード */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            border: 1px solid #e4e7ec;
+            border-top: 4px solid #1b365d;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(27, 54, 93, 0.06);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eef0f4;
+            color: #1b365d;
+            font-size: 17px;
+        }
+
+        .card h3 i,
+        #contact i {
+            color: #1b365d;
+            margin-right: 6px;
+        }
+
+        .support-bullets {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+        .support-bullets li {
+            margin-bottom: 12px;
+        }
+
+        .support-bullets li:last-child {
+            margin-bottom: 0;
+        }
+
+        .support-bullets p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .bullet-title {
+            font-weight: bold;
+            color: #222222;
+        }
+
+        /* 総会情報 */
+        .meeting-box {
+            background: #faf9f5;
+            border: 1px solid #e5e0d3;
+            border-left: 4px solid #c89b3c;
+            border-radius: 6px;
+            padding: 20px 24px;
+        }
+
+        .meeting-title {
+            font-size: 18px;
+            color: #1b365d;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e8e4d8;
+        }
+
+        /* お知らせ */
+        .news ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 265px;
+            overflow-y: auto;
+            border: 1px solid #dce1e8;
+            border-radius: 6px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(27, 54, 93, 0.04);
+        }
+
+        .news li {
+            padding: 0;
+            border-bottom: 1px solid #eceef2;
+        }
+
+        .news li:last-child {
+            border-bottom: none;
+        }
+
+        .news-title {
+            cursor: pointer;
+            padding: 13px 16px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.15s ease;
+        }
+
+        .news-title::after {
+            content: "詳細 ›";
+            font-size: 12px;
+            font-weight: bold;
+            color: #1b365d;
+            background: #f2f4f8;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .news-title:hover,
+        .news-title:focus-visible {
+            background: #faf8f2;
+            outline: none;
+        }
+
+        .news-title:hover::after,
+        .news-title:focus-visible::after {
+            background: #1b365d;
+            color: #ffffff;
+        }
+
+        .news-detail {
+            display: none;
+        }
+
+        .news-error {
+            padding: 15px;
+            color: #b00020;
+            background: #fff5f5;
+        }
+
+        /* モーダル */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 25, 40, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.is-open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-top: 4px solid #c89b3c;
+            box-shadow: 0 10px 28px rgba(15, 25, 40, 0.25);
+            border-radius: 6px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #f8f9fb;
+            border-bottom: 1px solid #e4e7ec;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: bold;
+            color: #1b365d;
+            line-height: 1.5;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            line-height: 1;
+            color: #555555;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+
+        .modal-close:hover {
+            color: #1b365d;
+        }
+
+        .modal-body {
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .modal-body img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            text-align: right;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .modal-close-btn {
+            background-color: #1b365d;
+            color: #ffffff;
+            border: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .modal-close-btn:hover {
+            background-color: #274a7e;
+        }
+
+        /* フッター */
+        footer {
+            background: #1b365d;
+            color: #f1f5f9;
+            border-top: 3px solid #c89b3c;
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+        }
+    </style>
+
+
+
+
+</head>
+
+<body>
+
+    <header>
+        <div class="title"><img src="images/logo.jpg" alt="logo" width="100"> <span>愛媛大学工学部<span
+                    class="title-sub">｜工学部後援会のご案内</span></span></div>
+    </header>
+
+    <nav>
+        <a href="#top">ホーム</a>
+        <a href="#about">後援会とは</a>
+        <a href="#news">お知らせ</a>
+        <a href="#activity">活動内容</a>
+        <a href="#meeting">総会情報</a>
+        <a href="#contact">事務局</a>
+
+    </nav>
+
+    <div id="top" class="hero">
+        <h1>工学部後援会のご案内</h1>
+        <p>愛媛大学工学部では、工学部後援会からの支援により学生の成長を支えています</p>
+    </div>
+
+    <div class="container">
+
+        <!-- 概要 -->
+        <div id="about" class="section">
+            <h2>工学部後援会とは</h2>
+            <p>
+                工学部後援会は、愛媛大学工学部とは別の独立した組織（任意団体）として、
+                主に在学生の保護者の皆様により構成されている後援団体です。<BR>
+                保護者の皆様からの会費を原資として、学生の留学支援や
+                実験機器の整備など、工学部の教育・研究活動の充実に向けたご支援をいただいています。<BR>
+                後援会会則は<a href="pdf/kaisoku.pdf" target="_blank" rel="noopener noreferrer">こちら</a>から確認できます。
+            </p>
+        </div>
+
+        <!-- お知らせ -->
+        <div id="news" class="section news">
+            <h2>後援会からのお知らせ</h2>
+            <ul id="news-list"></ul>
+        </div>
+
+        <!-- 活動 -->
+        <div id="activity" class="section">
+            <h2>後援会による主な支援内容</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3><i class="fas fa-book-open"></i> 教育支援</h3>
+                    <ul class="support-bullets">
+                        <li>
+                            <span class="bullet-title">課外教育活動の支援</span>
+                            <p>各学科における卒業関連行事や教育活動の充実に必要な経費をご支援いただいています。</p>
+                        </li>
+                        <li>
+                            <span class="bullet-title">実地指導（フィールドワーク・工場見学等）の支援</span>
+                            <p>学外での実習や見学を通じた実践的な教育の機会を確保し、現場感覚を養う学びをご支援いただいています。</p>
+                        </li>
+                        <li>
+                            <span class="bullet-title">職業指導の実施支援</span>
+                            <p>就職指導委員会の活動を支え、学生一人ひとりに対するきめ細かな進路指導体制をご支援いただいています。</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-plane"></i> 人材育成・グローバル支援</h3>
+                    <ul class="support-bullets">
+                        <li>
+                            <span class="bullet-title">海外研修・短期派遣プログラムの支援</span>
+                            <p>海外大学等との交流を通じた短期派遣・受入プログラムへの参加をご支援いただいています。</p>
+                        </li>
+                        <li>
+                            <span class="bullet-title">留学支援</span>
+                            <p>学術交流協定校への留学に伴う渡航費の一部をご支援いただき、学生が海外で学ぶ機会を広げています。</p>
+                        </li>
+                        <li>
+                            <span class="bullet-title">デジタル人材育成支援</span>
+                            <p>ITパスポート試験などの資格取得をご支援いただき、基礎的な情報リテラシーとデジタルスキルの向上を図っています。</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-desktop"></i> 学習資源・基盤整備支援</h3>
+                    <ul class="support-bullets">
+                        <li>
+                            <span class="bullet-title">学生用図書の充実</span>
+                            <p>専門書や参考書など、学生の学修に必要な図書の整備・充実をご支援いただいています。</p>
+                        </li>
+                        <li>
+                            <span class="bullet-title">共同利用機器の整備</span>
+                            <p>分析機器等の整備や修理を通じて、実験・研究環境の高度化をご支援いただいています。</p>
+                        </li>
+                        <li>
+                            <span class="bullet-title">教育・研究環境の整備</span>
+                            <p>工学部の施設・設備の改善を通じて、快適かつ安全な学習環境の維持向上にご協力いただいています。</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="meeting" class="section">
+            <h2>後援会総会</h2>
+
+            <p>
+                工学部後援会では、同会の活動状況および今後の方針について、
+                会員である保護者ならびに関係者の皆様にご報告・ご審議いただくため、
+                毎年度、後援会総会を開催しています。
+            </p>
+
+            <!-- 総会情報 -->
+            <div class="meeting-box">
+
+                <div class="meeting-title">
+                    <strong>令和8年度 工学部後援会総会</strong>
+                </div>
+
+                <div class="meeting-detail">
+
+                    <p><strong>開催日時：</strong>2026年6月20日（土）13時～</p>
+                    <p><strong>開催場所：</strong>愛媛大学コラボハウスホール（愛媛県松山市文京町3番）</p>
+
+                    <p><strong>主な議題：</strong></p>
+                    <div class="detail-value">
+                        <ol class="agenda-list" id="meeting-agenda-list">
+                            <li>第1号議案：会長、副会長の選任及び役員(理事･監事)の決定について</li>
+                            <li>第2号議案：令和７年度収支決算書及び事業報告書(案)について</li>
+                            <li>第3号議案：令和８年度事業計画及び予算書(案)について</li>
+                            <li>その他</li>
+                        </ol>
+                    </div>
+                    <a href="https://moodle41.lms.ehime-u.ac.jp/moodle/course/view.php?id=25785" target="_blank"
+                        rel="noopener noreferrer">後援会総会動画・資料</a>
+
+
+                </div>
+
+            </div>
+        </div>
+
+        <div id="contact" class="section">
+            <h2>事務局</h2>
+
+            <p>
+                工学部事務課内（愛媛県松山市文京町３番）<BR>
+                <i class="fas fa-phone"></i> 089-927-9675　<i class="fas fa-envelope"></i> koushomu＠stu.ehime-u.ac.jp<BR>
+                ※メール送付の際には＠を半角にしてください。
+            </p>
+
+
+        </div>
+
+    </div>
+
+    <footer>
+        Copyright © 愛媛大学工学部 All Rights Reserved.
+    </footer>
+
+    <!-- お知らせモーダル -->
+    <div id="news-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="news-modal-title"
+        aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="news-modal-title" class="modal-title"></h3>
+                <button type="button" id="news-modal-close" class="modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <div id="news-modal-body" class="modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" id="news-modal-close-btn" class="modal-close-btn">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="news/news.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const newsList = document.getElementById("news-list");
+            const modal = document.getElementById("news-modal");
+            const modalContent = modal.querySelector(".modal-content");
+            const modalTitle = document.getElementById("news-modal-title");
+            const modalBody = document.getElementById("news-modal-body");
+            const closeIconBtn = document.getElementById("news-modal-close");
+            const closeFooterBtn = document.getElementById("news-modal-close-btn");
+
+            let lastFocusedElement = null;
+
+            function openModal(titleEl) {
+                lastFocusedElement = titleEl;
+                const detail = titleEl.nextElementSibling;
+                modalTitle.textContent = titleEl.textContent.trim();
+                modalBody.innerHTML = (detail && detail.classList.contains("news-detail")) ? detail.innerHTML : "";
+                modal.classList.add("is-open");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+                modalContent.scrollTop = 0;
+                closeIconBtn.focus();
+            }
+
+            function closeModal() {
+                if (!modal.classList.contains("is-open")) {
+                    return;
+                }
+                modal.classList.remove("is-open");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+                modalBody.innerHTML = "";
+                if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+                    lastFocusedElement.focus();
+                }
+            }
+
+            function initNewsAccessibility() {
+                const titles = newsList.querySelectorAll(".news-title");
+                titles.forEach(title => {
+                    title.setAttribute("role", "button");
+                    title.setAttribute("tabindex", "0");
+                });
+            }
+
+            newsList.addEventListener("click", function (event) {
+                const titleEl = event.target.closest(".news-title");
+                if (titleEl && newsList.contains(titleEl)) {
+                    openModal(titleEl);
+                }
+            });
+
+            newsList.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    const titleEl = event.target.closest(".news-title");
+                    if (titleEl && newsList.contains(titleEl)) {
+                        event.preventDefault();
+                        openModal(titleEl);
+                    }
+                }
+            });
+
+            closeIconBtn.addEventListener("click", closeModal);
+            closeFooterBtn.addEventListener("click", closeModal);
+
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+            });
+
+            if (typeof window.newsHtml === "string") {
+                newsList.innerHTML = window.newsHtml;
+                initNewsAccessibility();
+            } else {
+                console.error("お知らせデータ（news/news.js）の読み込みに失敗しました。");
+                newsList.innerHTML = '<li class="news-error">お知らせを読み込めませんでした。</li>';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
