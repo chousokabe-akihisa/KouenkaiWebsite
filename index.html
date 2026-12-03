@@ -66,13 +66,21 @@
 
         /* ヒーロー */
         .hero {
-            background: linear-gradient(135deg, rgba(20, 40, 72, 0.76), rgba(35, 58, 92, 0.68)),
-                url('https://picsum.photos/1200/400');
+            background-image: linear-gradient(135deg, rgba(20, 40, 72, 0.76), rgba(35, 58, 92, 0.68)),
+                url('images/hero.webp');
             background-size: cover;
             background-position: center;
             color: #ffffff;
             padding: 64px 20px;
             text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background-image: linear-gradient(135deg, rgba(20, 40, 72, 0.76), rgba(35, 58, 92, 0.68)),
+                    url('images/hero-sp.webp');
+                background-position: center;
+            }
         }
 
         .hero h1 {
